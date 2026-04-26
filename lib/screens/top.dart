@@ -17,7 +17,7 @@ class _TopPageState extends State<TopPage> {
     Product(name: "Design Baggy", price: "Rs. 2,600.00", imagePath: 'assets/top/t3.jpg'),
     Product(name: "Formal Top", price: "Rs. 3,200.00", imagePath: 'assets/top/t4.jpg'),
     Product(name: "Cotton Baggy Top", price: "Rs. 3,900.00", imagePath: 'assets/top/t5.jpg'),
-    Product(name: "Formal Top 2", price: "Rs. 2,850.00", imagePath: 'assets/top/t6.jpg'),
+    Product(name: "Formal Strip Top", price: "Rs. 2,850.00", imagePath: 'assets/top/t6.jpg'),
   ];
 
   @override
@@ -36,13 +36,18 @@ class _TopPageState extends State<TopPage> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          // 2. Shopping Cart Badge Logic
+          // Updated Shopping Cart Badge Logic with Async Navigation
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black),
-                onPressed: () => Navigator.pushNamed(context, '/cart'),
+                onPressed: () async {
+                  // Navigates and waits for the user to return
+                  await Navigator.pushNamed(context, '/cart');
+                  // Refreshes the badge count when returning
+                  setState(() {});
+                },
               ),
               if (globalCart.isNotEmpty)
                 Positioned(
@@ -75,7 +80,7 @@ class _TopPageState extends State<TopPage> {
       ),
       body: Stack(
         children: [
-          // Background Image (Pink Touch Motif)
+          // Background Image
           Positioned.fill(
             child: Image.asset(
               'assets/ab3.png',
@@ -165,7 +170,6 @@ class _TopPageState extends State<TopPage> {
                 padding: EdgeInsets.zero,
               ),
               onPressed: () {
-                // 3. setState ensures the badge count updates on the screen immediately
                 setState(() {
                   globalCart.add(product);
                 });
@@ -175,6 +179,14 @@ class _TopPageState extends State<TopPage> {
                     content: Text("${product.name} added to cart!"),
                     duration: const Duration(seconds: 1),
                     backgroundColor: const Color(0xFF9B0D62),
+                    action: SnackBarAction(
+                      label: "VIEW CART",
+                      textColor: Colors.white,
+                      onPressed: () async {
+                        await Navigator.pushNamed(context, '/cart');
+                        setState(() {});
+                      },
+                    ),
                   ),
                 );
               },

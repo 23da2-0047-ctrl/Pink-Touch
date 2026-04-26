@@ -62,7 +62,7 @@ class HomePage extends StatelessWidget {
                   _buildScrollImage('assets/f3.jpg'),
                   const SizedBox(height: 15),
                   _buildScrollImage('assets/f2.png'),
-                  const SizedBox(height: 100), // Space for bottom bar
+                  const SizedBox(height: 20), // Space for bottom bar
                 ],
               ),
             ),

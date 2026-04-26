@@ -9,14 +9,13 @@ class PantPage extends StatefulWidget {
 }
 
 class _PantPageState extends State<PantPage> {
-  // 1. Updated List for Pant items
   final List<Product> pantProducts = [
     Product(name: "Linen Baggy", price: "Rs. 3,200.00", imagePath: 'assets/pant/p1.jpg'),
     Product(name: "Cotton Fit", price: "Rs. 2,800.00", imagePath: 'assets/pant/p2.jpg'),
     Product(name: "Design Baggy", price: "Rs. 2,600.00", imagePath: 'assets/pant/p3.jpg'),
     Product(name: "Formal Pant", price: "Rs. 3,200.00", imagePath: 'assets/pant/p4.jpg'),
-    Product(name: "Cotton Baggy Pant", price: "Rs. 3,900.00", imagePath: 'assets/pant/p5.jpg'),
-    Product(name: "Formal Pant 2", price: "Rs. 2,850.00", imagePath: 'assets/pant/p6.jpg'),
+    Product(name: "Cotton Baggy Pant", price: "Rs. 2,100.00", imagePath: 'assets/pant/p5.jpg'),
+    Product(name: "Formal Pant 2", price: "Rs. 2,750.00", imagePath: 'assets/pant/p7.jpg'),
   ];
 
   @override
@@ -35,13 +34,17 @@ class _PantPageState extends State<PantPage> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          // 2. Shopping Cart Badge Logic
+          // Updated Shopping Cart Icon with Badge and Navigation logic
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black),
-                onPressed: () => Navigator.pushNamed(context, '/cart'),
+                onPressed: () async {
+                  // Waits for user to return from cart to refresh badge
+                  await Navigator.pushNamed(context, '/cart');
+                  setState(() {});
+                },
               ),
               if (globalCart.isNotEmpty)
                 Positioned(
@@ -74,14 +77,12 @@ class _PantPageState extends State<PantPage> {
       ),
       body: Stack(
         children: [
-          // Background Image
           Positioned.fill(
             child: Image.asset(
               'assets/ab3.png',
               fit: BoxFit.cover,
             ),
           ),
-
           Column(
             children: [
               Container(
@@ -94,7 +95,6 @@ class _PantPageState extends State<PantPage> {
                   style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500),
                 ),
               ),
-              
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.all(15),
@@ -153,7 +153,6 @@ class _PantPageState extends State<PantPage> {
             style: const TextStyle(color: Colors.red, fontSize: 13, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
-          
           SizedBox(
             width: double.infinity,
             height: 35,
@@ -164,7 +163,6 @@ class _PantPageState extends State<PantPage> {
                 padding: EdgeInsets.zero,
               ),
               onPressed: () {
-                // 3. Update state to refresh the UI and badge
                 setState(() {
                   globalCart.add(product);
                 });
@@ -174,6 +172,14 @@ class _PantPageState extends State<PantPage> {
                     content: Text("${product.name} added to cart!"),
                     duration: const Duration(seconds: 1),
                     backgroundColor: const Color(0xFF9B0D62),
+                    action: SnackBarAction(
+                      label: "VIEW CART",
+                      textColor: Colors.white,
+                      onPressed: () async {
+                        await Navigator.pushNamed(context, '/cart');
+                        setState(() {});
+                      },
+                    ),
                   ),
                 );
               },

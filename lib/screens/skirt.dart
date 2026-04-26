@@ -35,13 +35,18 @@ class _SkirtPageState extends State<SkirtPage> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          // Shopping Cart Badge
+          // Updated Shopping Cart Badge with Async Navigation
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black),
-                onPressed: () => Navigator.pushNamed(context, '/cart'),
+                onPressed: () async {
+                  // Navigates and waits for the user to return
+                  await Navigator.pushNamed(context, '/cart');
+                  // Refreshes the badge count when returning
+                  setState(() {});
+                },
               ),
               if (globalCart.isNotEmpty)
                 Positioned(
@@ -164,7 +169,6 @@ class _SkirtPageState extends State<SkirtPage> {
                 padding: EdgeInsets.zero,
               ),
               onPressed: () {
-                // Update state to refresh the cart badge number
                 setState(() {
                   globalCart.add(product);
                 });
@@ -174,6 +178,14 @@ class _SkirtPageState extends State<SkirtPage> {
                     content: Text("${product.name} added to cart!"),
                     duration: const Duration(seconds: 1),
                     backgroundColor: const Color(0xFF9B0D62),
+                    action: SnackBarAction(
+                      label: "VIEW CART",
+                      textColor: Colors.white,
+                      onPressed: () async {
+                        await Navigator.pushNamed(context, '/cart');
+                        setState(() {});
+                      },
+                    ),
                   ),
                 );
               },

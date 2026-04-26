@@ -12,7 +12,7 @@ class PartyPage extends StatefulWidget {
 class _PartyPageState extends State<PartyPage> {
   // 1. The Party Collection Data
   final List<Product> partyProducts = [
-    Product(name: "Glitter Maxi", price: "Rs. 12,500.00", imagePath: 'assets/party/7.jpg'),
+    Product(name: "Glitter Maxi", price: "Rs. 12,500.00", imagePath: 'assets/party/7.png'),
     Product(name: "Silk Evening Gown", price: "Rs. 15,800.00", imagePath: 'assets/party/8.jpg'),
     Product(name: "Cocktail Dress", price: "Rs. 8,900.00", imagePath: 'assets/party/9.jpg'),
     Product(name: "Velvet Mini", price: "Rs. 7,200.00", imagePath: 'assets/party/10.jpg'),
@@ -29,22 +29,26 @@ class _PartyPageState extends State<PartyPage> {
         centerTitle: true,
         title: const Text(
           "READY FOR PARTY",
-          style: TextStyle(color: Color.fromARGB (255, 82, 39, 15), fontWeight: FontWeight.bold),
+          style: TextStyle(color: Color.fromARGB(255, 82, 39, 15), fontWeight: FontWeight.bold),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          // 2. Updated Shopping Cart Icon with dynamic Badge
+          // Updated Shopping Cart Icon with Async Navigation
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black),
-                onPressed: () => Navigator.pushNamed(context, '/cart'),
+                onPressed: () async {
+                  // Navigates and waits for the user to return
+                  await Navigator.pushNamed(context, '/cart');
+                  // Refreshes the badge count when returning
+                  setState(() {});
+                },
               ),
-              // This part checks the globalCart length and shows the red bubble
               if (globalCart.isNotEmpty)
                 Positioned(
                   right: 8,
@@ -166,7 +170,6 @@ class _PartyPageState extends State<PartyPage> {
                 padding: EdgeInsets.zero,
               ),
               onPressed: () {
-                // 3. CRITICAL CHANGE: Update globalCart inside setState
                 setState(() {
                   globalCart.add(product);
                 });
@@ -176,6 +179,14 @@ class _PartyPageState extends State<PartyPage> {
                     content: Text("${product.name} added to cart!"),
                     duration: const Duration(seconds: 1),
                     backgroundColor: const Color(0xFF9B0D62),
+                    action: SnackBarAction(
+                      label: "VIEW CART",
+                      textColor: Colors.white,
+                      onPressed: () async {
+                        await Navigator.pushNamed(context, '/cart');
+                        setState(() {});
+                      },
+                    ),
                   ),
                 );
               },

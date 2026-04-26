@@ -9,7 +9,7 @@ class Product {
 }
 
 // Global list to store items across all screens
-List<Product> globalCart = []; 
+List<Product> globalCart = [];
 
 class ProductListingPage extends StatefulWidget {
   const ProductListingPage({super.key});
@@ -22,11 +22,11 @@ class _ProductListingPageState extends State<ProductListingPage> {
   // 1. Your Product Data
   final List<Product> myProducts = [
     Product(name: "Short Cotton Dress", price: "Rs. 4,500.00", imagePath: 'assets/cotton/c1.jpg'),
-    Product(name: "Linen Pant", price: "Rs. 2,850.00", imagePath: 'assets/skirt/s1.jpg'),
-    Product(name: "Long Dress", price: "Rs. 12,000.00", imagePath: 'assets/party/7.jpg'),
-    Product(name: "Cotton Top", price: "Rs. 3,200.00", imagePath: 'assets/top/t2.jpg'),
+    Product(name: "Floral Long Skirs", price: "Rs. 4,850.00", imagePath: 'assets/skirt/s1.jpg'),
+    Product(name: "Glitter Maxi", price: "Rs. 12,500.00", imagePath: 'assets/party/7.png'),
+    Product(name: "Cotton Fit", price: "Rs. 2,800.00", imagePath: 'assets/top/t2.jpg'),
     Product(name: "Denim Wide Leg", price: "Rs. 4,900.00", imagePath: 'assets/denim/d3.jpg'),
-    Product(name: "Floral Long Skirt", price: "Rs. 3,900.00", imagePath: 'assets/pant/p1.jpg'),
+    Product(name: "Linen Pant", price: "Rs. 2,900.00", imagePath: 'assets/pant/p1.jpg'),
   ];
 
   @override
@@ -41,13 +41,18 @@ class _ProductListingPageState extends State<ProductListingPage> {
           style: TextStyle(color: Color.fromARGB(255, 155, 13, 98), fontWeight: FontWeight.bold),
         ),
         actions: [
-          // 2. Updated Shopping Cart Icon with Badge
+          // Updated Shopping Cart Icon with Badge and Navigation
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black),
-                onPressed: () => Navigator.pushNamed(context, '/cart'),
+                onPressed: () async {
+                  // Navigates to cart and waits for user to return
+                  await Navigator.pushNamed(context, '/cart');
+                  // Refreshes the badge count when returning
+                  setState(() {});
+                },
               ),
               if (globalCart.isNotEmpty)
                 Positioned(
@@ -174,7 +179,6 @@ class _ProductListingPageState extends State<ProductListingPage> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.black),
                     onPressed: () {
-                      // 3. Update state so badge changes immediately
                       setState(() {
                         globalCart.add(product);
                       });
@@ -187,7 +191,10 @@ class _ProductListingPageState extends State<ProductListingPage> {
                           action: SnackBarAction(
                             label: "VIEW CART",
                             textColor: Colors.white,
-                            onPressed: () => Navigator.pushNamed(context, '/cart'),
+                            onPressed: () async {
+                              await Navigator.pushNamed(context, '/cart');
+                              setState(() {}); // Refresh if they come back from SnackBar click
+                            },
                           ),
                         ),
                       );

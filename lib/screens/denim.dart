@@ -14,10 +14,10 @@ class _DenimPageState extends State<DenimPage> {
   final List<Product> denimProducts = [
     Product(name: "Classic Blue Jeans", price: "Rs. 4,500.00", imagePath: 'assets/denim/d1.jpg'),
     Product(name: "Dark Wash Denim", price: "Rs. 4,800.00", imagePath: 'assets/denim/d5.jpg'),
-    Product(name: "High Waist Skinny", price: "Rs. 3,900.00", imagePath: 'assets/denim/d2.jpg'),
+    Product(name: "High Waist Skinny", price: "Rs. 3,900.00", imagePath: 'assets/denim/d6.jpeg'),
     Product(name: "Denim Jacket", price: "Rs. 6,200.00", imagePath: 'assets/denim/d8.jpg'),
     Product(name: "Ripped Boyfriend Jeans", price: "Rs. 5,100.00", imagePath: 'assets/denim/d4.jpg'),
-    Product(name: "Denim Skirt", price: "Rs. 3,500.00", imagePath: 'assets/denim/d7.jpg'),
+    Product(name: "Denim Skirt", price: "Rs. 3,500.00", imagePath: 'assets/denim/d7.jpeg'),
   ];
 
   @override

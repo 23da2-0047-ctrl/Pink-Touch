@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-// Use consistent package imports for all screens
+// Screens
 import 'package:app1/screens/home.dart';
 import 'package:app1/screens/login.dart';
 import 'package:app1/screens/register.dart';
@@ -27,7 +27,31 @@ class PinkTouchApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Pink Touch',
+      
+      // Theme data to keep the feminine/minimalist look consistent
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        primaryColor: const Color(0xFF9B0D62), // Your signature pink
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          iconTheme: IconThemeData(color: Colors.black),
+          titleTextStyle: TextStyle(
+            color: Color(0xFF9B0D62),
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
+        ),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF9B0D62),
+          primary: const Color(0xFF9B0D62),
+        ),
+        useMaterial3: true,
+      ),
+
       initialRoute: '/', 
+      
+      // Named Routes
       routes: {
         '/': (context) => const HomePage(),
         '/login': (context) => const LoginPage(),

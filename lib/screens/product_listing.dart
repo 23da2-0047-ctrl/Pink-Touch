@@ -119,7 +119,7 @@ class _ProductListingPageState extends State<ProductListingPage> {
 
   Widget _buildCategoryFilter(BuildContext context) {
     final List<Map<String, String>> categories = [
-      {"name": "All", "route": "/product_listing"},
+      {"name": "Home", "route": "/product_listing"},
       {"name": "Tops", "route": "/top"},
       {"name": "Pants", "route": "/pant"},
       {"name": "Skirts", "route": "/skirt"},

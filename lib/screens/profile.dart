@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'product_listing.dart';
+import 'cart.dart';
+import 'checkout.dart';
+import 'home.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // The previous border concept, updated for the JPG asset
+    const Color highlightPink = Color(0xFFFFD1DC);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
@@ -17,12 +24,39 @@ class ProfilePage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 20),
-            // Profile Image & Name
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: Color(0xFFFFD1DC), // Light Pink
-              child: Icon(Icons.person, size: 50, color: Colors.white),
+            
+            // Profile Image (JPG Asset using direct Image.asset widget)
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                // Outer decorative ring (Pink)
+                Container(
+                  width: 106, // Slightly larger than the image
+                  height: 106,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: highlightPink,
+                  ),
+                ),
+                // Inner clip area (holds the JPG)
+                ClipOval(
+                  child: Container(
+                    width: 100, // Match desired image size
+                    height: 100,
+                    color: Colors.white, // Background if image fails to load
+                    child: Image.asset(
+                      'assets/face4.png', // THE JPG ASSET
+                      fit: BoxFit.cover, // Ensures image covers the circle without stretching
+                      errorBuilder: (context, error, stackTrace) {
+                        // Fallback: This is what shows if the asset configuration is wrong.
+                        return const Icon(Icons.broken_image, color: Colors.grey);
+                      },
+                    ),
+                  ),
+                ),
+              ],
             ),
+            
             const SizedBox(height: 10),
             const Text(
               "User Name",
@@ -31,36 +65,95 @@ class ProfilePage extends StatelessWidget {
             const Text("user@email.com", style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 30),
 
-            // Profile Options - Passing context to handle navigation
+            // Profile Options (Navigation already integrated)
             _profileOption(context, Icons.shopping_bag_outlined, "My Orders"),
-            _profileOption(context, Icons.favorite_border, "Wishlist"),
+            _profileOption(context, Icons.favorite_border, "SHOP NOW"),
             _profileOption(context, Icons.location_on_outlined, "Shipping Address"),
             _profileOption(context, Icons.payment_outlined, "Payment Methods"),
             _profileOption(context, Icons.settings_outlined, "Settings"),
+            
+            const SizedBox(height: 30),
             const Divider(),
-            // Logout option with red text
-            _profileOption(context, Icons.logout, "Logout", textColor: Colors.red),
+            
+            // Logout Button (Already navigates to home.dart)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => const HomePage()),
+                      (route) => false,
+                    );
+                  },
+                  icon: const Icon(Icons.logout, color: Colors.white),
+                  label: const Text("Logout", style: TextStyle(color: Colors.white)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  // Updated helper method to include BuildContext
-  Widget _profileOption(BuildContext context, IconData icon, String title, {Color textColor = Colors.black}) {
-    return ListTile(
-      leading: Icon(icon, color: textColor == Colors.red ? Colors.red : Colors.grey[700]),
-      title: Text(title, style: TextStyle(color: textColor, fontWeight: FontWeight.w500)),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-      onTap: () {
-        if (title == "Logout") {
-          // Navigates back to Home and clears the navigation stack
-          Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-        } else {
-          // You can add other navigation logic for "My Orders", etc., here later
-          print("Tapped on $title");
-        }
-      },
+  // The helper method remains the same, handling the specific styling for "SHOP NOW"
+  Widget _profileOption(BuildContext context, IconData icon, String title) {
+    bool isShopNow = title == "SHOP NOW";
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: isShopNow ? Colors.red : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: ListTile(
+          leading: Icon(
+            icon,
+            color: isShopNow ? Colors.white : Colors.grey[700],
+          ),
+          title: Text(
+            title,
+            style: TextStyle(
+              color: isShopNow ? Colors.white : Colors.black,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          trailing: Icon(
+            Icons.arrow_forward_ios,
+            size: 16,
+            color: isShopNow ? Colors.white : Colors.black54,
+          ),
+          onTap: () {
+            if (isShopNow) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProductListingPage()),
+              );
+            } else if (title == "My Orders") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CartPage()),
+              );
+            } else if (title == "Shipping Address" || title == "Payment Methods") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CheckoutPage()),
+              );
+            }
+          },
+        ),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart'; // Imports Firebase to check the user session
 import 'product_listing.dart';
 import 'cart.dart';
 import 'checkout.dart';
@@ -9,6 +10,9 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Looks up the actively logged-in user details from Firebase Auth
+    final User? user = FirebaseAuth.instance.currentUser;
+
     // The previous border concept, updated for the JPG asset
     const Color highlightPink = Color(0xFFFFD1DC);
 
@@ -58,11 +62,18 @@ class ProfilePage extends StatelessWidget {
             ),
             
             const SizedBox(height: 10),
-            const Text(
-              "User Name",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            
+            // DYNAMIC: Displays the registered User Name from Firebase, defaults to 'User Name' if empty
+            Text(
+              user?.displayName ?? "User Name",
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
-            const Text("user@email.com", style: TextStyle(color: Colors.grey)),
+            
+            // DYNAMIC: Displays the registered Email from Firebase, defaults to 'user@email.com' if empty
+            Text(
+              user?.email ?? "user@email.com", 
+              style: const TextStyle(color: Colors.grey),
+            ),
             const SizedBox(height: 30),
 
             // Profile Options (Navigation already integrated)
@@ -75,18 +86,24 @@ class ProfilePage extends StatelessWidget {
             const SizedBox(height: 30),
             const Divider(),
             
-            // Logout Button (Already navigates to home.dart)
+            // Logout Button (Clears the cloud authentication session)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(builder: (context) => const HomePage()),
-                      (route) => false,
-                    );
+                  onPressed: () async {
+                    // 1. Clears out the user session inside Firebase database completely
+                    await FirebaseAuth.instance.signOut();
+
+                    // 2. Clear route layers and drop them back to a fresh home screen
+                    if (context.mounted) {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => const HomePage()),
+                        (route) => false,
+                      );
+                    }
                   },
                   icon: const Icon(Icons.logout, color: Colors.white),
                   label: const Text("Logout", style: TextStyle(color: Colors.white)),

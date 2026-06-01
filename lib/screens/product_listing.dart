@@ -19,7 +19,7 @@ class ProductListingPage extends StatefulWidget {
 }
 
 class _ProductListingPageState extends State<ProductListingPage> {
-  // 1. Your Product Data
+  // 1. Product Data
   final List<Product> myProducts = [
     Product(name: "Short Cotton Dress", price: "Rs. 4,500.00", imagePath: 'assets/cotton/c1.jpg'),
     Product(name: "Floral Long Skirs", price: "Rs. 4,850.00", imagePath: 'assets/skirt/s1.jpg'),
@@ -119,7 +119,7 @@ class _ProductListingPageState extends State<ProductListingPage> {
 
   Widget _buildCategoryFilter(BuildContext context) {
     final List<Map<String, String>> categories = [
-      {"name": "Home", "route": "/product_listing"},
+      {"name": "Home", "route": "/home"},
       {"name": "Tops", "route": "/top"},
       {"name": "Pants", "route": "/pant"},
       {"name": "Skirts", "route": "/skirt"},

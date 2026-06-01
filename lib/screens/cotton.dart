@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:app1/screens/product_listing.dart';
 
+
 class CottonPage extends StatefulWidget {
   const CottonPage({super.key});
+
 
   @override
   State<CottonPage> createState() => _CottonPageState();
 }
+
 
 class _CottonPageState extends State<CottonPage> {
   // 1. Your Product List
@@ -18,6 +21,7 @@ class _CottonPageState extends State<CottonPage> {
     Product(name: "Cotton short Dress", price: "Rs. 1,500.00", imagePath: 'assets/cotton/c5.jpg'),
     Product(name: "Cotton Stylish Dress", price: "Rs. 5,200.00", imagePath: 'assets/cotton/c6.jpg'),
   ];
+
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +118,7 @@ class _CottonPageState extends State<CottonPage> {
     );
   }
 
+
   Widget _buildItemCard(BuildContext context, Product product) {
     return Container(
       padding: const EdgeInsets.all(8),
@@ -164,6 +169,7 @@ class _CottonPageState extends State<CottonPage> {
                 setState(() {
                   globalCart.add(product);
                 });
+
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

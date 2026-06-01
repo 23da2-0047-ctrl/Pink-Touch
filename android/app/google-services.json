@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "685675914292",
+    "project_id": "pink-touch-7d651",
+    "storage_bucket": "pink-touch-7d651.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:685675914292:android:73008c63192ae4339d1661",
+        "android_client_info": {
+          "package_name": "com.example.app1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP2VqLKYkSKDGz0rVSIP27uEXZvjyiyyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

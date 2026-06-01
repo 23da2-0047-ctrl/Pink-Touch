@@ -1,13 +1,19 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
+
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    
+    // Google services plugin
+    id("com.google.gms.google-services") 
 }
 
 android {
     namespace = "com.example.app1"
-    compileSdk = flutter.compileSdkVersion
+    
+    // Force compilation on Android SDK 34 for Firebase compatibility
+    compileSdk = 34 
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -20,20 +26,20 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.example.app1"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        
+        // Firebase BoM 34+ requires a minimum SDK of 24
+        minSdk = 24 
+        
+        // Set your target SDK to 34
+        targetSdk = 34 
+        
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -41,4 +47,14 @@ android {
 
 flutter {
     source = "../.."
+}
+
+// Add a dependencies block at the very bottom for Firebase
+dependencies {
+    // Import the Firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    
+    // Add any other Firebase dependencies you need here, for example:
+   
 }

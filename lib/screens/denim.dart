@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 // Ensure this import points to your product_listing.dart file
 import 'package:app1/screens/product_listing.dart';
 
+
 class DenimPage extends StatefulWidget {
   const DenimPage({super.key});
+
 
   @override
   State<DenimPage> createState() => _DenimPageState();
 }
+
 
 class _DenimPageState extends State<DenimPage> {
   // 1. The Denim Collection Data
@@ -19,6 +22,7 @@ class _DenimPageState extends State<DenimPage> {
     Product(name: "Ripped Boyfriend Jeans", price: "Rs. 5,100.00", imagePath: 'assets/denim/d4.jpg'),
     Product(name: "Denim Skirt", price: "Rs. 3,500.00", imagePath: 'assets/denim/d7.jpeg'),
   ];
+
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +88,7 @@ class _DenimPageState extends State<DenimPage> {
             ),
           ),
 
+
           Column(
             children: [
               Container(
@@ -96,7 +101,7 @@ class _DenimPageState extends State<DenimPage> {
                   style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500),
                 ),
               ),
-              
+             
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.all(15),
@@ -118,6 +123,7 @@ class _DenimPageState extends State<DenimPage> {
       ),
     );
   }
+
 
   Widget _buildItemCard(BuildContext context, Product product) {
     return Container(
@@ -155,7 +161,7 @@ class _DenimPageState extends State<DenimPage> {
             style: const TextStyle(color: Colors.red, fontSize: 13, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
-          
+         
           SizedBox(
             width: double.infinity,
             height: 35,
@@ -170,7 +176,7 @@ class _DenimPageState extends State<DenimPage> {
                 setState(() {
                   globalCart.add(product);
                 });
-                
+               
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text("${product.name} added to cart!"),
@@ -180,7 +186,7 @@ class _DenimPageState extends State<DenimPage> {
                 );
               },
               child: const Text(
-                "Add to Cart", 
+                "Add to Cart",
                 style: TextStyle(fontSize: 11, color: Colors.white),
               ),
             ),

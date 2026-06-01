@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -6,7 +7,6 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Background color for the whole screen
       backgroundColor: Colors.white,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(120.0),
@@ -14,10 +14,10 @@ class HomePage extends StatelessWidget {
           backgroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
-          // Removed nested SafeArea; PreferredSize + AppBar handles this better
+          automaticallyImplyLeading: false, // Prevents default back button
           flexibleSpace: Center(
             child: Container(
-              margin: const EdgeInsets.only(top: 15, left: 15, right: 15), // Adjusted for status bar
+              margin: const EdgeInsets.only(top: 35, left: 15, right: 15),
               width: double.infinity,
               height: 130,
               decoration: BoxDecoration(
@@ -47,7 +47,7 @@ class HomePage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
-                  fontFamily: 'monospace', // Matches your Figma text style
+                  fontFamily: 'monospace',
                 ),
               ),
             ),
@@ -55,14 +55,15 @@ class HomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Column(
                 children: [
+                  // Using your exact file extensions from your sidebar images
                   _buildScrollImage('assets/f1.jpg'),
                   const SizedBox(height: 15),
                   _buildScrollImage('assets/f2.jpg'),
                   const SizedBox(height: 15),
                   _buildScrollImage('assets/f3.jpg'),
                   const SizedBox(height: 15),
-                  _buildScrollImage('assets/f2.png'),
-                  const SizedBox(height: 20), // Space for bottom bar
+                  _buildScrollImage('assets/f4.png'),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -85,7 +86,7 @@ class HomePage extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB0124A), // Consistent with logo color
+                  color: const Color(0xFFB0124A),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
@@ -100,19 +101,57 @@ class HomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 15),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                GestureDetector(
-                  onTap: () => Navigator.pushNamed(context, '/login'),
-                  child: const Text("Sign In", style: TextStyle(color: Colors.blue)),
-                ),
-                const Text("  |  "),
-                GestureDetector(
-                  onTap: () => Navigator.pushNamed(context, '/register'),
-                  child: const Text("Create Account", style: TextStyle(color: Colors.blue)),
-                ),
-              ],
+            
+            // This is the active listener checking your Firebase log-in status
+            StreamBuilder<User?>(
+              stream: FirebaseAuth.instance.authStateChanges(),
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text("Logged In", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                      const Text("  |  "),
+                      GestureDetector(
+                        onTap: () async {
+                          await FirebaseAuth.instance.signOut();
+                        },
+                        child: const Text("Sign Out", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                  );
+                } else {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.pushNamed(context, '/login'),
+                        child: const Text(
+                          "Sign In",
+                          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      const Text("  |  "),
+                      GestureDetector(
+                        onTap: () => Navigator.pushNamed(context, '/register'),
+                        child: const Text(
+                          "Create Account",
+                          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      const Text("  |  "),
+                      // NEW ADDITION: Guest link that paths over to product_listing.dart
+                      GestureDetector(
+                        onTap: () => Navigator.pushNamed(context, '/product_listing'),
+                        child: const Text(
+                          "As Guest",
+                          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+              },
             ),
           ],
         ),
@@ -122,7 +161,7 @@ class HomePage extends StatelessWidget {
 
   Widget _buildScrollImage(String path) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(30), // Rounded corners like Figma
+      borderRadius: BorderRadius.circular(30),
       child: Image.asset(
         path,
         width: double.infinity,
